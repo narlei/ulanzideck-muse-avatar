@@ -1,6 +1,6 @@
 {
   "Name": "Muse Avatar",
-  "Version": "1.0.0",
+  "Version": "1.0.1",
   "Author": "Narlei Moreira",
   "Description": "Your Muse avatar, live on an Ulanzi Deck key: it switches to its thinking clip and shows what Muse is doing (processing, waiting, replying) while Muse works on a conversation, from any device. Unofficial, not affiliated with Meta.",
   "Icon": "assets/icons/icon.png",
@@ -26,11 +26,16 @@
       "Tooltip": "Your Muse avatar, live",
       "UUID": "com.narlei.muse.avatar.live",
       "SupportedInMultiActions": false,
-      "Controllers": ["Keypad"]
+      "Controllers": [
+        "Keypad"
+      ]
     }
   ],
   "OS": [
-    { "Platform": "mac", "MinimumVersion": "10.15" }
+    {
+      "Platform": "mac",
+      "MinimumVersion": "10.15"
+    }
   ],
   "Software": {
     "MinVersion": "2.1.4"
