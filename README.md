@@ -52,7 +52,8 @@ make dev         # capture without Ulanzi Studio; logs [status], [VIDEO], [capti
 make install     # symlink the plugin into Ulanzi Studio and restart it
 make logs        # follow ~/.muse-avatar-ulanzi/muse-avatar.log
 make bump_patch  # bump the version; merging it to main publishes a release
-node tools/gen-banners.mjs  # regenerate the store art in resources/ (after make deps)
+node tools/gen-icons.mjs    # regenerate the plugin icons (after make deps)
+node tools/gen-banners.mjs  # regenerate the store art in resources/
 ```
 
 `make dev ARGS="--visible"` shows the window, `ARGS="--url=https://..."` opens another start page, `ARGS="--chrome=/path"` uses another browser. `make dev` also saves every avatar clip once to `~/.muse-avatar-ulanzi/videos/state-<sha1>.mp4` and the latest frame to `~/.muse-avatar-ulanzi/last-frame.png`.

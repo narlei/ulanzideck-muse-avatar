@@ -5,12 +5,13 @@
  *
  *   node tools/gen-banners.mjs        (needs `make deps` first)
  *
- * Keys use a neutral stand-in character (no Meta art) with the caption band exactly as
+ * Keys use the plugin mascot as a stand-in for the avatar (no Meta art) with the caption band exactly as
  * plugin/capture-script.js draws it; the Log in / Error keys are the plugin's real icons.
  */
 import { readFileSync, writeFileSync, mkdirSync } from 'fs';
 import { fileURLToPath } from 'url';
 import path from 'path';
+import { mascot } from './mascot.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PLUGIN = path.join(ROOT, 'com.narlei.muse.avatar.ulanziPlugin');
@@ -80,38 +81,8 @@ function check(x, y, label, accent, size = 40) {
     + txt(label, x + box + size * 0.5, y, size, { fill: '#e6e9f0', weight: 600 });
 }
 
-// Neutral stand-in for the user's Muse avatar. state: idle | thinking | waiting | replying
-function character(x, y, s, state) {
-  const g = id();
-  const cx = x + s * 0.46;
-  const cy = y + s * 0.4;
-  const r = s * 0.19;
-  const eyeDy = state === 'thinking' || state === 'waiting' ? -r * 0.28 : -r * 0.05;
-  const eyeDx = state === 'thinking' ? r * 0.12 : 0;
-  let out = `<defs><linearGradient id="${g}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a48bff"/><stop offset="1" stop-color="#5b8def"/></linearGradient></defs>`
-    + `<circle cx="${cx}" cy="${cy}" r="${r}" fill="url(#${g})"/>`
-    + `<path d="M ${cx - s * 0.3} ${y + s} C ${cx - s * 0.3} ${cy + r * 1.5} ${cx - s * 0.16} ${cy + r * 1.15} ${cx} ${cy + r * 1.15} C ${cx + s * 0.16} ${cy + r * 1.15} ${cx + s * 0.3} ${cy + r * 1.5} ${cx + s * 0.3} ${y + s} Z" fill="url(#${g})" opacity="0.92"/>`;
-  for (const side of [-1, 1]) {
-    out += `<ellipse cx="${cx + side * r * 0.38 + eyeDx}" cy="${cy + eyeDy}" rx="${r * 0.11}" ry="${r * 0.16}" fill="#1a1b2e"/>`;
-  }
-  if (state === 'idle') out += `<path d="M ${cx - r * 0.28} ${cy + r * 0.32} Q ${cx} ${cy + r * 0.58} ${cx + r * 0.28} ${cy + r * 0.32}" fill="none" stroke="#1a1b2e" stroke-width="${s * 0.014}" stroke-linecap="round"/>`;
-  if (state === 'replying') out += `<ellipse cx="${cx}" cy="${cy + r * 0.42}" rx="${r * 0.18}" ry="${r * 0.14}" fill="#1a1b2e"/>`;
-  if (state === 'thinking' || state === 'waiting') out += `<path d="M ${cx - r * 0.2} ${cy + r * 0.42} L ${cx + r * 0.2} ${cy + r * 0.42}" stroke="#1a1b2e" stroke-width="${s * 0.014}" stroke-linecap="round"/>`;
-  if (state !== 'idle') {
-    const bx = x + s * 0.64;
-    const byy = y + s * 0.1;
-    const bw = s * 0.3;
-    const bh = s * 0.16;
-    out += `<rect x="${bx}" y="${byy}" width="${bw}" height="${bh}" rx="${bh / 2}" fill="#2c2e37"/>`;
-    if (state === 'replying') {
-      out += `<rect x="${bx + bw * 0.18}" y="${byy + bh * 0.32}" width="${bw * 0.64}" height="${bh * 0.12}" rx="${bh * 0.06}" fill="#fff"/>`
-        + `<rect x="${bx + bw * 0.18}" y="${byy + bh * 0.56}" width="${bw * 0.42}" height="${bh * 0.12}" rx="${bh * 0.06}" fill="#fff" opacity="0.7"/>`;
-    } else {
-      [0.28, 0.5, 0.72].forEach((f, i) => { out += `<circle cx="${bx + bw * f}" cy="${byy + bh / 2}" r="${bh * 0.13}" fill="#fff" opacity="${1 - i * 0.25}"/>`; });
-    }
-  }
-  return out;
-}
+// The mascot (tools/mascot.mjs) stands in for the user's Muse avatar, lifted above the caption band.
+const character = (x, y, s, state) => `<g transform="translate(${x + s * 0.08} ${y - s * 0.03}) scale(${(s / 512) * 0.84})">${mascot(state, id())}</g>`;
 
 // Same band as capture-script.js drawCaption(): 22% high, black 60%, white 600, shrinks to fit.
 function captionBand(x, y, s, text) {
