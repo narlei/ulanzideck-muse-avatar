@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=no,minimal-ui,viewport-fit=cover" />
+  <title>Muse Avatar</title>
+  <link rel="stylesheet" href="../libs/css/uspi.css">
+  <style>
+    .hint { font-size: 11px; opacity: .65; margin: 2px 0 10px 0; line-height: 1.35; }
+  </style>
+</head>
+<body>
+  <div class="uspi-wrapper hidden">
+    <form id="property-inspector">
+
+      <div class="uspi-item">
+        <div class="uspi-item-label">URL</div>
+        <input class="uspi-item-value" type="text" name="url" placeholder="https://muse.ai/">
+      </div>
+
+      <div class="uspi-item">
+        <div class="uspi-item-label">FPS</div>
+        <select class="uspi-item-value select" name="fps">
+          <option value="5">5</option>
+          <option value="8">8</option>
+          <option value="10">10</option>
+          <option value="15">15</option>
+        </select>
+      </div>
+
+      <div class="uspi-item">
+        <div class="uspi-item-label">Browser</div>
+        <select class="uspi-item-value select" name="mode">
+          <option value="headless">Hidden</option>
+          <option value="visible">Visible window</option>
+        </select>
+      </div>
+
+      <div class="uspi-item">
+        <div class="uspi-item-label">Chrome</div>
+        <input class="uspi-item-value" type="text" name="executablePath" placeholder="(installed Google Chrome)">
+      </div>
+
+      <p class="hint">Button shows "Log in"? Press it: a Chrome window opens so you can sign in to Muse, and it closes by itself once your avatar shows up. With the avatar on the key, pressing it opens Muse in your browser.</p>
+      <p class="hint">The key follows the conversation Muse is busy with, from any device. Your login stays in a Chrome profile used only by this plugin (~/.muse-avatar-ulanzi); nothing leaves your computer.</p>
+    </form>
+  </div>
+
+  <script src="../libs/js/constants.js"></script>
+  <script src="../libs/js/eventEmitter.js"></script>
+  <script src="../libs/js/timers.js"></script>
+  <script src="../libs/js/utils.js"></script>
+  <script src="../libs/js/ulanziApi.js"></script>
+  <script src="./inspector.js"></script>
+</body>
+</html>

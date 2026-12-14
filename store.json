@@ -1,0 +1,16 @@
+{
+  "cover": "resources/cover.png",
+  "screenshots": [
+    "resources/cover.png",
+    "resources/banner1.png",
+    "resources/banner2.png"
+  ],
+  "longDescription": "Muse Avatar puts your Muse avatar on an Ulanzi Deck key, live. When Muse starts working on a conversation — one you typed on your phone, on the web or anywhere else — the key switches to the avatar's thinking clip and shows what Muse is doing right now: processing, waiting for an answer, replying. When Muse is done, the avatar goes back to idle. Press the key to open Muse in your browser.\n\nHow it works: the plugin keeps the Muse web page open in a hidden Google Chrome window with a profile used only by this plugin, follows the conversation Muse is busy with, and mirrors the avatar onto the key. The first time, the key shows \"Log in\": press it, sign in to Muse in the window that opens, and it closes by itself once your avatar appears. Your login never leaves your computer.\n\nRequires Google Chrome and a Muse account. Unofficial and not affiliated with Meta: it reads the Muse website, so a change on their side can break it until the plugin is updated.",
+  "deviceTypes": [
+    "deck"
+  ],
+  "tags": [
+    "productivity",
+    "tools"
+  ]
+}

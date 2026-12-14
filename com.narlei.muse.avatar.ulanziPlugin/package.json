@@ -1,0 +1,19 @@
+{
+  "name": "muse-avatar-ulanzi",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Ulanzi Deck plugin that mirrors the Muse avatar on a button",
+  "type": "module",
+  "scripts": {
+    "start": "node plugin/app.js",
+    "dev": "node plugin/dev.js",
+    "login": "node plugin/dev.js --login"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "playwright-core": "^1.63.0",
+    "ws": "^8.18.0"
+  }
+}
