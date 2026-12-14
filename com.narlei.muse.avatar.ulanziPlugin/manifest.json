@@ -1,6 +1,6 @@
 {
   "Name": "Muse Avatar",
-  "Version": "1.0.1",
+  "Version": "1.0.2",
   "Author": "Narlei Moreira",
   "Description": "Your Muse avatar, live on an Ulanzi Deck key: it switches to its thinking clip and shows what Muse is doing (processing, waiting, replying) while Muse works on a conversation, from any device. Unofficial, not affiliated with Meta.",
   "Icon": "assets/icons/icon.png",
