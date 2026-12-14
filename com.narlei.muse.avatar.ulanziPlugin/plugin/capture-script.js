@@ -45,6 +45,7 @@ export function museCapturePageScript() {
   let lastCaption = null;
   let lastThreadScan = 0;
   const rowWasNow = new Map(); // thread title -> its row showed "now" on the previous scan
+  let threadsSeeded = false; // the thread list was scanned once, so a row missing from rowWasNow is new
   let intlNow = null;
 
   const canvas = document.createElement('canvas');
@@ -130,15 +131,19 @@ export function museCapturePageScript() {
   // activity (from any device), its row's time label turns into "now": open that thread.
   function followActiveThread() {
     let target = null;
+    let sawRow = false;
     for (const row of document.querySelectorAll(THREAD_ROW_SELECTOR)) {
       if (row.querySelector('[data-testid="hatch-thread-channel-leading-icon"]')) continue; // Messenger/IG/WhatsApp mirrors
+      sawRow = true;
       const title = (row.querySelector('span[title]') || row).textContent.trim();
       const when = [...row.children].filter((c) => c.tagName === 'SPAN').map((c) => c.textContent.trim()).join('');
       const isNow = isNowLabel(when);
       // Only on the transition into "now": several rows can stay "now" for a minute and must not ping-pong.
-      if (isNow && rowWasNow.get(title) === false && !target && row.getAttribute('aria-current') !== 'page') target = { row, title };
+      // A row never seen before counts too (a new chat, or one renamed by Muse), except on the first scan.
+      if (isNow && threadsSeeded && rowWasNow.get(title) !== true && !target && row.getAttribute('aria-current') !== 'page') target = { row, title };
       rowWasNow.set(title, isNow);
     }
+    if (sawRow) threadsSeeded = true;
     if (!target) return;
     send({ type: 'follow', title: target.title, url: location.href });
     target.row.click();
